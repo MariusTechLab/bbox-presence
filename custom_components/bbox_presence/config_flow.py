@@ -9,7 +9,6 @@ from homeassistant import config_entries
 from homeassistant.config_entries import ConfigEntry, ConfigFlowResult
 from homeassistant.core import callback
 from homeassistant.helpers import selector
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import BboxApi, BboxApiError, BboxAuthRequired
 from .const import (
@@ -24,6 +23,7 @@ from .const import (
     DOMAIN,
 )
 from .helpers import host_name, is_phone, normalize_mac, tracked_macs
+from .session import bbox_session
 
 
 def _device_options(
@@ -83,7 +83,8 @@ class BboxPresenceConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             host = BboxApi.clean_host(str(user_input[CONF_HOST]))
             password = str(user_input.get(CONF_PASSWORD, "") or "")
-            api = BboxApi(async_get_clientsession(self.hass), host, password)
+            session = bbox_session(self.hass, auto_cleanup=False)
+            api = BboxApi(session, host, password)
 
             try:
                 data = await api.async_get_presence_data()
@@ -91,7 +92,9 @@ class BboxPresenceConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 errors["base"] = "auth_required"
             except BboxApiError:
                 errors["base"] = "cannot_connect"
-            else:
+            finally:
+                await session.close()  # one session per attempt, nothing kept
+            if not errors:
                 if not data["hosts"]:
                     errors["base"] = "no_hosts"
                 else:

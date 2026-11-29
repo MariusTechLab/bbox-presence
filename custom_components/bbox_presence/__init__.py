@@ -5,7 +5,6 @@ from __future__ import annotations
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import BboxApi
 from .const import (
@@ -16,6 +15,7 @@ from .const import (
     DOMAIN,
 )
 from .coordinator import BboxPresenceCoordinator
+from .session import bbox_session
 
 PLATFORMS = [Platform.DEVICE_TRACKER, Platform.BINARY_SENSOR]
 
@@ -27,8 +27,10 @@ def _entry_value(entry: ConfigEntry, key: str, default: object) -> object:
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Bbox Presence from a config entry."""
+    session = bbox_session(hass)
+    entry.async_on_unload(session.close)
     api = BboxApi(
-        async_get_clientsession(hass),
+        session,
         str(entry.data[CONF_HOST]),
         entry.data.get(CONF_PASSWORD),
     )
