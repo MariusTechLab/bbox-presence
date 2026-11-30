@@ -1,6 +1,6 @@
 # Bbox Presence for Home Assistant
 
-[![HACS](https://img.shields.io/badge/HACS-custom-orange.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
+[![HACS](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 "Is anyone home?" from your Bouygues Telecom Bbox, without giving Home
@@ -40,7 +40,10 @@ Bbox Presence only does presence, with a different trade-off:
 
 Both can run side by side.
 
-## Install in one click
+## Install
+
+Bbox Presence is in the HACS default store: open **HACS**, search for
+**Bbox Presence**, download it and restart Home Assistant. Or in one click:
 
 [![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=MariusTechLab&repository=bbox-presence&category=integration)
 
@@ -64,9 +67,8 @@ URLs, or a complete Home Assistant backup in an issue.
 
 ### HACS (recommended)
 
-1. Use the button above, or add `https://github.com/MariusTechLab/bbox-presence`
-   to HACS as a custom repository of type **Integration**.
-2. Download **Bbox Presence** and restart Home Assistant.
+1. Open **HACS**, search for **Bbox Presence** (or use the button above).
+2. Download it and restart Home Assistant.
 3. Follow steps 3–7 below.
 
 ### Manual
